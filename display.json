@@ -7,7 +7,7 @@
   "stage": "10",
   "kind": "visualizer",
   "class": "execution",
-  "app": "APK:Softapps/Scanalyzer.Like.audio/Web_Front/dist/index.html?solo=1#/stats",
+  "app": "APK:Softapps/SCANALYZER_SUITE/Scanalyzer.Like.audio/Web_Front/dist/index.html?solo=1#/stats",
   "arraysIn": [
     "raw_numeric_arrays",
     "time_value_pairs"
