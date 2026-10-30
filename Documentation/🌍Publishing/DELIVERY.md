@@ -22,6 +22,6 @@ https://apk.audio/APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/
 
 ## Not automated
 
-No check that `display.json`'s `app` link resolves; no test of the manifest at all.
+No check that `display.json`'s `route` names an OS display; no test of the manifest at all.
 The image does not build `Web_Front/dist` — a local image only serves the screen if
 `dist/` was built in the working tree first.

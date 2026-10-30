@@ -9,8 +9,8 @@ root `Documentation/🏛Philosophy/`; cited, not copied.
 ## Kept
 
 1. **One build, many windows.** The screen is written once, in the Scanalyzer;
-   this folder only deep-links to it (`display.json` → `app`:
-   `…/Web_Front/dist/index.html?solo=1#/stats`). The tab is chosen by
+   this folder only points at it (`display.json` → `route` `#/scanalyzer-2d`, the OS
+   window that frames `…/Web_Front/dist/index.html?solo=1#/stats`). The tab is chosen by
    `tabFromHash()` / `TAB_IDS` in
    `SCANALYZER.Like.audio/Web_Front/src/App.tsx:33–37`; the chart code is
    `Web_Front/src/components/StatsTab/StatsTab.tsx`. Nothing is copied here.

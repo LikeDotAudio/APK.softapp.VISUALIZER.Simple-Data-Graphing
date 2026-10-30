@@ -1,7 +1,7 @@
 # Simple Data Graphing Visualizer (`VISUALIZER.Simple-Data-Graphing`)
 
 > **Type**: manifest-only softapp folder — a `display.json` and this README, no source
-> **Opens**: `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/stats`
+> **Opens**: the OS window `Scanalyzer 2D` (`route` `#/scanalyzer-2d`), which frames `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/stats`
 > **Screen**: the **2D** tab (`#/stats`) of [`SCANALYZER.Like.audio`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front)
 
 ---
@@ -14,7 +14,7 @@ The Scanalyzer's hub folder `SCANALYZER.Like.audio/08_VISUALIZERS/` links back
 here with a symlink.
 
 ### The screen it names
-There is no separate "simple graphing" screen. `app` opens `#/stats` — the 2D screen `VISUALIZER.2D-Graphs` also opens: recharts scatter, pie and bar charts over the scoped set, with selectable numeric features on the scatter axes.
+There is no separate "simple graphing" screen. the `route` `#/scanalyzer-2d` opens the Scanalyzer 2D window (`#/stats`) — the 2D screen `VISUALIZER.2D-Graphs` also opens: recharts scatter, pie and bar charts over the scoped set, with selectable numeric features on the scatter axes.
 
 Implementation: `../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/components/StatsTab/StatsTab.tsx`, chosen by `tabFromHash()` in
 `../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/App.tsx`.
@@ -29,11 +29,11 @@ instead of switching tabs.
   `PODS/POD.THIN/WEB.OsApi/SRC/server.py` walk the repo into
   `OS/system/project-apps.json`. They read `name`, `icon`, `description`,
   `stage`, `role`, `feeds`, `subGroup` and `group`, and look for `entry`/`tech`.
-  This manifest has no `entry` and the folder has no `index.html` or other
-  entry marker, so it is listed as a `folder` app at pipeline stage
-  `10` and opens as the folder itself. `app` and `kind` are
-  inert there (the comment above `APP_MANIFEST` in `server.py` says so).
-- **The OS desktop.** No display under `PODS/POD.THIN/OS/` frames this entry, so the OS shell has no window for it. `list_displays()` in `WEB.OsApi/SRC/server.py` walks the OS tree only, so this folder's `app` and `topic` never reach the desktop.
+  The folder has no entry marker; its manifest is a pointer, `route` `#/scanalyzer-2d`
+  (PLAN-3415.01), so it is listed at pipeline stage `10` and
+  `OS.launchApp` (`PODS/POD.THIN/OS/Window Manager/launch-app/launch-app.js`)
+  opens the OS window `PODS/POD.THIN/OS/Scanalyzer 2D/` instead of the folder.
+- **The OS desktop.** This entry has no window of its own: its `route` `#/scanalyzer-2d` opens `PODS/POD.THIN/OS/Scanalyzer 2D/display.json`, the window that frames `#/stats`. `list_displays()` in `WEB.OsApi/SRC/server.py` walks the OS tree only, so this folder's `topic` never reaches the desktop.
 
 ---
 

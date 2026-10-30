@@ -7,7 +7,7 @@
   "stage": "10",
   "kind": "visualizer",
   "class": "execution",
-  "app": "APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/stats",
+  "route": "#/scanalyzer-2d",
   "description": "EXECUTION: DEVICE UNDER TEST \u2014 Lightweight data graphing component for plotting 2-variable numeric arrays, RMS levels, and spectral centroid trends.",
   "topic": "APK.audio/Gui/Display/SimpleGraphing",
   "autostart": false
