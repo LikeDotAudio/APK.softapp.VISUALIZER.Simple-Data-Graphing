@@ -1,24 +1,78 @@
 # Simple Data Graphing Visualizer (`VISUALIZER.Simple-Data-Graphing`)
 
-> **Type**: `visualizer` Softapp Launcher Manifest Entry  
-> **Target App Route**: `APK:Softapps/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/stats`
+> **Type**: manifest-only softapp folder — a `display.json` and this README, no source
+> **Opens**: `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/stats`
+> **Screen**: the **2D** tab (`#/stats`) of [`SCANALYZER.Like.audio`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front)
 
 ---
 
-## 📌 Architectural Purpose & Role
+## 📌 What this folder is
 
-This directory serves as a **Softapp Launcher & Manifest Declaration** for the APK.audio WebPortal launcher.
+This repository holds no executable code. It names one screen of the
+Scanalyzer web app and files it in the softapp tree under `Softapps/VISUALIZER/`.
+The Scanalyzer's hub folder `SCANALYZER.Like.audio/08_VISUALIZERS/` links back
+here with a symlink.
 
-### Why this directory contains no standalone executable source code:
-- **UI & Frontend Implementation**: Built directly within the consolidated Single-Page Application (SPA) frontend in [`Scanalyzer.Like.audio`](../SCANALYZER.Like.audio/Web_Front) and loaded via deep-link routes (e.g. `APK:Softapps/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/stats`).
-- **Backend / DSP Engine**: Feature extraction and data processing are handled by high-performance Rust WASM engines in `oaRustCore` or centralized Python MQTT storage services.
-- **Manifest Definition**: This folder registers `Simple Data Graphing Visualizer` on the WebPortal launch grid via `display.json`.
+### The screen it names
+There is no separate "simple graphing" screen. `app` opens `#/stats` — the 2D screen `VISUALIZER.2D-Graphs` also opens: recharts scatter, pie and bar charts over the scoped set, with selectable numeric features on the scatter axes.
+
+Implementation: `../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/components/StatsTab/StatsTab.tsx`, chosen by `tabFromHash()` in
+`../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/App.tsx`.
+
+`?solo=1` is the Scanalyzer's one-screen mode (`../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/soloWindow.ts`): the
+app hides its own header and tab strip, because the window it sits in already
+has a title, and asks the shell to open the other screen ("Examine this")
+instead of switching tabs.
+
+### Who reads this `display.json`
+- **The application menu.** `walk_project()` / `place_app()` in
+  `PODS/POD.THIN/WEB.OsApi/SRC/server.py` walk the repo into
+  `OS/system/project-apps.json`. They read `name`, `icon`, `description`,
+  `stage`, `role`, `feeds`, `subGroup` and `group`, and look for `entry`/`tech`.
+  This manifest has no `entry` and the folder has no `index.html` or other
+  entry marker, so it is listed as a `folder` app at pipeline stage
+  `10` and opens as the folder itself. `app` and `kind` are
+  inert there (the comment above `APP_MANIFEST` in `server.py` says so).
+- **The OS desktop.** No display under `PODS/POD.THIN/OS/` frames this entry, so the OS shell has no window for it. `list_displays()` in `WEB.OsApi/SRC/server.py` walks the OS tree only, so this folder's `app` and `topic` never reach the desktop.
 
 ---
 
 ## ⚙️ Manifest Metadata
 
+- **id**: `Scanalyzer_SimpleGraphing` · **group**: Scanalyzer · **subGroup**: 2 · Views · **stage**: 10 · **kind**: `visualizer` · **class**: `execution`
 - **Description**: EXECUTION: DEVICE UNDER TEST — Lightweight data graphing component for plotting 2-variable numeric arrays, RMS levels, and spectral centroid trends.
-- **Arrays In**: `['raw_numeric_arrays', 'time_value_pairs']`
-- **Data Out**: `['graph_render_canvas', 'range_filter_bounds']`
-- **Data Channels**: `['APK.audio/Gui/Display/SimpleGraphing', 'apkos/scanalyzer/graphing']`
+- **Arrays In**: `raw_numeric_arrays`, `time_value_pairs`
+- **Data Out**: `graph_render_canvas`, `range_filter_bounds`
+- **Data Channels**: `APK.audio/Gui/Display/SimpleGraphing`, `apkos/scanalyzer/graphing`
+- **Topic**: `APK.audio/Gui/Display/SimpleGraphing`
+
+### Where the manifest says more than the code
+- Its `dataChannels` name `apkos/scanalyzer/graphing`; nothing in the tree publishes or subscribes to that topic.
+- There is no `PODS/POD.THIN/OS/Scanalyzer Simple*` display, so the OS shell has no window for it; the 2D window is `OS/Scanalyzer 2D/`.
+- `arraysIn`, `dataOut` and `dataChannels` are read by nothing in the tree (no code under `PODS/` reads those keys); they are descriptive only. `apkos/scanalyzer/handoff` is not an MQTT topic: the Scanalyzer's hand-off to the shell is a `postMessage` of `{ apkos: 'scanalyzer', … }` (`Web_Front/src/soloWindow.ts`), answered by `PODS/POD.THIN/OS/Scanalyzer/hand-off/scanalyzer-hand-off.js`.
+
+---
+
+## 🏛 Philosophy
+
+- **One build, many windows.** The screen is written once, in the Scanalyzer;
+  this folder (and its OS display, where one exists) only point at it with a deep link
+  (`?solo=1#/stats`). Nothing is copied — see `../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/App.tsx`
+  (`TAB_IDS`, `tabFromHash`).
+- **The shell owns navigation.** In solo mode the app drops its own tab strip
+  and pushes "open that screen" sideways to the shell rather than inward
+  (`../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/soloWindow.ts`). An unanswered push leaves the page working: the
+  standalone tab strip is still there without `?solo=1`.
+- **Soft front, no hardware.** The screen reads analysis records and plays
+  audio through the app footer's shared `<audio>` element; it writes to no
+  device and to no bus topic.
+- **The folder's own word.** `place_app()` prefers what this `display.json`
+  says (`name`, `icon`, `stage`) over the central placement map, so the folder
+  files itself.
+
+---
+
+## 🛣 Plans
+
+None in this repository. Plans live in
+`Documentation/🛣Roadmap/roadmap.htm` at the APK.audio root.
