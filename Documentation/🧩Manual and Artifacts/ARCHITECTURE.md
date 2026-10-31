@@ -1,41 +1,26 @@
 # Architecture — VISUALIZER.Simple-Data-Graphing
 
-How to use it and how it works inside.
-
 ← [Wiki home](../README.md)
 
 ## What it is
 
-A manifest-only softapp folder: `display.json` + `README.md`. It names one screen
-of the Scanalyzer web app — the **2D** tab, `#/stats` — and files it under
-`Softapps/VISUALIZER/`. `SCANALYZER.Like.audio/08_VISUALIZERS/VISUALIZER.Simple-Data-Graphing`
-is a symlink back to this folder.
+A launcher place with **no tile**: `README.md` and this wiki. No `display.json`, no code.
 
-## Use
+## How the walker treats it
 
-Pick it in the Launch Pad: its `display.json` `route` `#/scanalyzer-2d` opens the OS window
-`PODS/POD.THIN/OS/Scanalyzer 2D/`, which frames
-
-```
-APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/stats
-```
-
-`dist/` is a build (gitignored in the Scanalyzer repo); the monorepo's `ci.yml` builds it before
-deploy and the WEB.Frontend-Assets Dockerfile builds it in its `scanalyzer-build` stage.
-
-## How it works
+`walk_project()` (`PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`) lists a folder when it holds an
+entry marker (`index.html`, `Cargo.toml`, …), its own `display.json`, a placement in
+`OS/system/pipeline.json`, or when an OS display names it as `launcher`
+(`launcher_mirrors()`). None of those holds here, so it returns nothing and the Launch Pad shows no
+tile. The screen it used to open is reached through the **2D Graphs** tile
+(`VISUALIZER.2D-Graphs`), whose manifest is generated from `PODS/POD.THIN/OS/Scanalyzer 2D/display.json`.
 
 ```
-display.json ──read by──▶ walk_project()/place_app()   (WEB.OsApi/SRC/server.py)
-                             └─▶ OS/system/project-apps.json  (application menu)
-route #/scanalyzer-2d ──OS.launchApp──▶ OS/Scanalyzer 2D ──frames──▶ Web_Front/dist  ─ tabFromHash() ─▶ StatsTab.tsx
-                                                     └ ?solo=1 ─▶ soloWindow.ts (shell hand-off)
+OS/Scanalyzer 2D/display.json  "launcher": "APK:Softapps/VISUALIZER/VISUALIZER.2D-Graphs"
+   └─ launcher_mirrors() ─▶ tile in VISUALIZER.2D-Graphs ─ route #/scanalyzer-2d ─▶ OS window ─▶ Scanalyzer #/stats
+VISUALIZER.Simple-Data-Graphing  (nothing names it) ─▶ no tile
 ```
 
-| File | Read by | Fields that matter |
-|---|---|---|
-| `display.json` | `walk_project()` / `place_app()` | `name`, `icon`, `description`, `stage`, `subGroup`, `group`, `route` |
-| `display.json` | nothing | `kind`, `topic`, `arraysIn`, `dataOut`, `dataChannels` (descriptive only) |
+## Inbound reference
 
-The folder has no `index.html`; the manifest is a pointer (PLAN-3415.01), so the menu lists it at
-stage 10 and `OS.launchApp` opens the 2D window, `OS/Scanalyzer 2D/`, instead of the folder.
+`SCANALYZER.Like.audio/08_VISUALIZERS/VISUALIZER.Simple-Data-Graphing` symlinks here (the Scanalyzer's hub).
