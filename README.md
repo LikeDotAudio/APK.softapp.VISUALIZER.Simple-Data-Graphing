@@ -11,7 +11,7 @@ The removed manifest also declared the topic `APK.audio/Gui/Display/SimpleGraphi
 
 If a separate "simple" entry is ever wanted, give it an OS display with `"launcher": "APK:Softapps/VISUALIZER/VISUALIZER.Simple-Data-Graphing"` — the 4D-FaceBall pattern — and the tile comes back here, generated, with no manifest in this folder. Then regenerate the Launch Pad snapshot (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`).
 
-`SCANALYZER.Like.audio/08_VISUALIZERS/VISUALIZER.Simple-Data-Graphing` is a symlink to this folder; that hub belongs to the Scanalyzer.
+The Scanalyzer's `08_VISUALIZERS/` hub used to symlink here; since SCANALYZER.Like.audio `1dc4f43` it no longer lists this folder at all.
 
 **Remote repository**: `https://github.com/LikeDotAudio/APK.softapp.VISUALIZER.Simple-Data-Graphing.git` — a submodule of the monorepo.
 

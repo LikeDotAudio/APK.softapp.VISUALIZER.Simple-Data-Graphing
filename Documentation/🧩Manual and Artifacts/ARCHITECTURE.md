@@ -23,4 +23,4 @@ VISUALIZER.Simple-Data-Graphing  (nothing names it) ─▶ no tile
 
 ## Inbound reference
 
-`SCANALYZER.Like.audio/08_VISUALIZERS/VISUALIZER.Simple-Data-Graphing` symlinks here (the Scanalyzer's hub).
+No file reference: the Scanalyzer's `08_VISUALIZERS/` symlink was removed (`1dc4f43`); it no longer lists this folder.

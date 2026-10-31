@@ -11,13 +11,13 @@ A Softapp launcher place with **no tile**: a README and its wiki, no manifest an
 |---|---|---|
 | WEB.OsApi walker (`walk_project()`) | finds no manifest, entry or `launcher` here → no tile | Conformist |
 | OS display `Scanalyzer 2D` | names `VISUALIZER.2D-Graphs`, not this folder | none |
-| SCANALYZER.Like.audio | its `08_VISUALIZERS/VISUALIZER.Simple-Data-Graphing` is a symlink to this folder | reverse coupling (symlink owned by Scanalyzer; handoff filed) |
+| SCANALYZER.Like.audio | no longer lists this folder (the old symlink is gone, `1dc4f43`) | none |
 | MQTT bus | none (the inert topic went with the manifest) | — |
 
 ## Scorecard
 | Category | Score (0–3) | Finding |
 |---|---|---|
-| Coupling & Cohesion | 2 | No code coupling; the Scanalyzer still reaches into this folder by symlink (its change). |
+| Coupling & Cohesion | 3 | No code coupling and no file reference into this folder; the Scanalyzer's symlink was replaced by data. |
 | Boundary Integrity | 3 | No interface and no declared topic. |
 | Duplication Control | 3 | One tile per screen: the duplicate manifest is gone; the screen's tile is `VISUALIZER.2D-Graphs`'s, generated from the OS display. |
 | Testing & Contracts | 3 | Nothing executable; the walker run confirms no entry is produced. |
@@ -26,4 +26,4 @@ Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absen
 
 ## Findings
 1. **Good — the 3D-PointCloud / 4D-FaceBall pattern.** No local `display.json`; any future tile comes from an OS display naming this folder.
-2. **Open, in another repo:** `SCANALYZER.Like.audio/08_VISUALIZERS/VISUALIZER.Simple-Data-Graphing` symlinks here. Handoff filed; see [IMPROVEMENTS](../%F0%9F%9B%A3Roadmap/IMPROVEMENTS.md).
+2. **Closed across repos:** the Scanalyzer's `08_VISUALIZERS` symlink to this folder was removed (`1dc4f43`).
