@@ -18,3 +18,6 @@ Nothing here is built and nothing is served as a tile.
 - **PR-04 / CC-06 Generated lane indexes current** (from the SDK/contracts audit) — the lane `INDEX.md` files and `Documentation/README.md` lane counts in HEAD were stale (e.g. Philosophy row title vs the page's H1, Audits/Roadmap counts 0 after the audit pages landed); regenerated with `python3 .apk.scripts/wiki.py <path>` and committed. Verified: `wiki.py --check` on all seven VISUALIZER repos — 0 with problems.
 - **WS-03 No declared topic without a publisher** (from the SDK/contracts audit) — `APK.audio/Gui/Display/SimpleGraphing` is gone: `display.json` itself was removed (README-only launcher place, like its 2D/3D/4D/Examiner siblings); see the bullets above. Verified: `grep -rn` over `PODS` for the topic finds only docs that record its removal.
 - **Scanalyzer hub symlink removed** — SCANALYZER.Like.audio removed `08_VISUALIZERS/VISUALIZER.Simple-Data-Graphing` and moved the stage's members into `SUITE/suite.json` by portal path (`1dc4f43`); this folder is no longer listed. README, ARCHITECTURE and audit updated. Verified: `08_VISUALIZERS/` in the Scanalyzer checkout holds only `README.md`.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
