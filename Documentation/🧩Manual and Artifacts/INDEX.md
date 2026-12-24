@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — VISUALIZER.Simple-Data-Graphing |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.VISUALIZER.Simple-Data-Graphing — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — VISUALIZER.Simple-Data-Graphing |
 <!-- /wiki:index -->
