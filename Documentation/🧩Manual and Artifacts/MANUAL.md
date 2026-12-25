@@ -6,7 +6,7 @@ This manual uses ASD-STE100 Simplified Technical English.
 
 ## Purpose
 
-This repository holds no application. It once put a second Launch Pad tile on the 2D graph screen. That tile is retired.
+This repository holds no application. It once put a second Launch Pad tile on the 2D graph screen. That tile is no longer in use.
 
 The picture shows the last manifest, read from the git history, and the files that stay.
 
